@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yasath Channula — Developer &amp; Technology Enthusiast</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Yasath Channula — Developer &amp; Technology Enthusiast crafting modern websites, intuitive UI/UX interfaces, and custom web tools."
+    />
+    <meta name="author" content="Yasath Channula" />
+    <meta name="theme-color" content="#050814" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yasath Channula — Developer &amp; Technology Enthusiast" />
+    <meta
+      property="og:description"
+      content="Digital Ideas. Real Impact. Designing and building modern, responsive digital experiences."
+    />
+    <meta property="og:image" content="assets/profile.png" />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Ambient Animated Background (visionOS Mesh Orbs + Subtle Particles) -->
+    <div class="ambient-scene" aria-hidden="true">
+      <div class="orb orb-blue"></div>
+      <div class="orb orb-purple"></div>
+      <div class="orb orb-cyan"></div>
+      <canvas id="particle-canvas"></canvas>
+      <div class="ambient-vignette"></div>
+    </div>
+
+    <!-- Floating Glass Navigation Bar -->
+    <header class="nav-shell" id="navbar">
+      <div class="nav-glass">
+        <a href="#home" class="nav-brand" aria-label="Yasath Channula Home">
+          <span class="nav-brand-dot" aria-hidden="true"></span>
+          <span>YASATH<span class="brand-accent">.</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#contact" class="nav-cta">
+            <span>Let&apos;s Talk</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Glass Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-backdrop" id="mobile-backdrop"></div>
+      <div class="mobile-drawer-panel glass-panel">
+        <div class="mobile-drawer-header">
+          <span class="nav-brand">
+            <span class="nav-brand-dot" aria-hidden="true"></span>
+            <span>YASATH<span class="brand-accent">.</span></span>
+          </span>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link is-active" data-section="home"><span>01</span>Home</a>
+          <a href="#about" class="mobile-nav-link" data-section="about"><span>02</span>About</a>
+          <a href="#skills" class="mobile-nav-link" data-section="skills"><span>03</span>Skills</a>
+          <a href="#projects" class="mobile-nav-link" data-section="projects"><span>04</span>Projects</a>
+          <a href="#contact" class="mobile-nav-link" data-section="contact"><span>05</span>Contact</a>
+        </nav>
+        <div class="mobile-drawer-footer">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for selected projects</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ==================== HERO SECTION ==================== -->
+      <section id="home" class="hero section">
+        <div class="container hero-grid">
+          <!-- LEFT COLUMN: Circular Portrait with Glowing Glass Ring -->
+          <div class="hero-visual reveal-load">
+            <div class="portrait-orbit">
+              <div class="portrait-aura" aria-hidden="true"></div>
+              <div class="portrait-ring-outer" aria-hidden="true"></div>
+              <div class="portrait-ring-glass">
+                <div class="portrait-circle">
+                  <img
+                    src="assets/profile.png"
+                    alt="Yasath Channula — Developer and Technology Enthusiast"
+                    class="portrait-img"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <!-- Subtle floating visionOS glass chips -->
+              <div class="float-chip float-chip--top" aria-hidden="true">
+                <span class="chip-dot chip-dot--cyan"></span>
+                <span>UI/UX &amp; Code</span>
+              </div>
+              <div class="float-chip float-chip--bottom" aria-hidden="true">
+                <span class="chip-dot chip-dot--purple"></span>
+                <span>yasathchannula.com</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Intro, Name, Title, CTAs, Socials -->
+          <div class="hero-content reveal-load">
+            <div class="hero-eyebrow-row">
+              <span class="hero-label">HELLO, I&apos;M</span>
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Available for projects</span>
+              </span>
+            </div>
+
+            <h1 class="hero-name">
+              Yasath <span class="gradient-text">Channula</span>
+            </h1>
+
+            <p class="hero-title">Developer &amp; Technology Enthusiast</p>
+
+            <p class="hero-intro">
+              I&apos;m a UI/UX designer and website developer passionate about
+              turning digital ideas into modern, visually engaging, and
+              responsive experiences that make a real impact.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore My Work</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-glass">
+                <span>Contact Me</span>
+              </a>
+            </div>
+
+            <div class="hero-socials" aria-label="Direct contact links">
+              <a
+                href="mailto:yasathchannula@gmail.com"
+                class="social-icon-btn"
+                aria-label="Email Yasath Channula"
+                title="yasathchannula@gmail.com"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="3"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/94765908189"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon-btn"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp (+94765908189)"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT SECTION ==================== -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-heading-group reveal">
+            <span class="section-kicker">01 &nbsp;/&nbsp; ABOUT ME</span>
+            <h2 class="section-title">
+              Designing with purpose.<br />
+              <span class="gradient-text">Building with passion.</span>
+            </h2>
+          </div>
+
+          <div class="about-grid">
+            <article class="glass-card glass-spotlight about-main reveal">
+              <p class="about-lead">
+                I&apos;m Yasath Channula, a UI/UX designer and website developer
+                who enjoys transforming ideas into beautiful and functional
+                websites.
+              </p>
+              <p class="about-text">
+                I focus on creating modern interfaces, intuitive user
+                experiences, and responsive websites that look great and work
+                smoothly across devices.
+              </p>
+              <p class="about-text">
+                From restaurant websites and personal portfolios to custom web
+                tools, I enjoy bringing digital ideas to life through thoughtful
+                design and development.
+              </p>
+
+              <div class="about-pillars">
+                <span class="glass-tag">Digital Ideas</span>
+                <span class="glass-tag">Real Impact</span>
+                <span class="glass-tag">Responsive Craft</span>
+              </div>
+            </article>
+
+            <aside class="glass-card glass-spotlight about-focus reveal">
+              <span class="focus-title">What I Work On</span>
+              <ul class="focus-list">
+                <li>
+                  <span class="focus-bullet"></span>
+                  <span>Restaurant Websites</span>
+                </li>
+                <li>
+                  <span class="focus-bullet"></span>
+                  <span>Portfolio Websites</span>
+                </li>
+                <li>
+                  <span class="focus-bullet"></span>
+                  <span>Business Websites</span>
+                </li>
+                <li>
+                  <span class="focus-bullet"></span>
+                  <span>Custom Web Tools</span>
+                </li>
+                <li>
+                  <span class="focus-bullet"></span>
+                  <span>UI/UX Design</span>
+                </li>
+                <li>
+                  <span class="focus-bullet"></span>
+                  <span>Website Development</span>
+                </li>
+                <li>
+                  <span class="focus-bullet"></span>
+                  <span>Photo Editing (Adobe Lightroom)</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SKILLS SECTION ==================== -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-heading-group reveal">
+            <span class="section-kicker">02 &nbsp;/&nbsp; SKILLS &amp; TOOLKIT</span>
+            <h2 class="section-title">
+              Technologies behind <span class="gradient-text">my work.</span>
+            </h2>
+            <p class="section-subtitle">
+              A focused toolkit for designing clean interfaces, building
+              responsive experiences, and editing visual media.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3Z"/>
+                  <path d="M8 8h8l-.4 4H8.5l.3 3 3.2 1 3.2-1 .2-2"/>
+                </svg>
+              </div>
+              <h3>HTML5</h3>
+              <p>Semantic structure &amp; accessible markup</p>
+            </div>
+
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3Z"/>
+                  <path d="M8 8h8l-4 4h3.5l-.5 3.5-3 1-3-1"/>
+                </svg>
+              </div>
+              <h3>CSS3</h3>
+              <p>Modern layouts, animations &amp; glass UI</p>
+            </div>
+
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/>
+                  <path d="M10.5 9.5V15a1.5 1.5 0 0 1-3 0"/>
+                  <path d="M17 10.6c-.4-.6-1-.9-1.7-.9-1 0-1.7.5-1.7 1.3 0 1.8 3.6 1.2 3.6 3.3 0 1-.8 1.7-2 1.7-.9 0-1.7-.4-2.1-1.1"/>
+                </svg>
+              </div>
+              <h3>JavaScript</h3>
+              <p>Interactive interfaces &amp; web logic</p>
+            </div>
+
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c-2.5 0-4 1-4 3v3h8V8c0-.5.5-1 1-1h2c1.1 0 2 .9 2 2v6c0 1.1-.9 2-2 2h-3"/>
+                  <path d="M12 21c2.5 0 4-1 4-3v-3H8v1c0 .5-.5 1-1 1H5c-1.1 0-2-.9-2-2V9c0-1.1.9-2 2-2h3"/>
+                  <circle cx="10.2" cy="6" r="0.6" fill="currentColor"/>
+                  <circle cx="13.8" cy="18" r="0.6" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3>Python</h3>
+              <p>Scripting, automation &amp; problem solving</p>
+            </div>
+
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>
+                </svg>
+              </div>
+              <h3>React</h3>
+              <p>Reusable component architectures</p>
+            </div>
+
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 3h3v6H9a3 3 0 1 1 0-6Z"/>
+                  <path d="M12 3h3a3 3 0 1 1 0 6h-3V3Z"/>
+                  <path d="M12 9h3a3 3 0 1 1 0 6h-3V9Z"/>
+                  <path d="M9 9h3v6H9a3 3 0 1 1 0-6Z"/>
+                  <path d="M9 15h3v3a3 3 0 1 1-3-3Z"/>
+                </svg>
+              </div>
+              <h3>Figma</h3>
+              <p>Interface design &amp; prototyping</p>
+            </div>
+
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/>
+                  <path d="M7.5 8v8h4"/>
+                  <path d="M14 16v-5m0 1.5c.5-1 1.4-1.5 2.5-1.5"/>
+                </svg>
+              </div>
+              <h3>Adobe Lightroom</h3>
+              <p>Color grading &amp; visual enhancement</p>
+            </div>
+
+            <div class="skill-card glass-card glass-spotlight reveal">
+              <div class="skill-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="2"/>
+                  <rect x="14" y="3" width="7" height="7" rx="2"/>
+                  <rect x="14" y="14" width="7" height="7" rx="2"/>
+                  <rect x="3" y="14" width="7" height="7" rx="2"/>
+                </svg>
+              </div>
+              <h3>UI/UX Design</h3>
+              <p>Human-centered digital experiences</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROJECTS SECTION ==================== -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="projects-header reveal">
+            <div class="section-heading-group">
+              <span class="section-kicker">03 &nbsp;/&nbsp; SELECTED PROJECTS</span>
+              <h2 class="section-title">
+                Featured <span class="gradient-text">showcase.</span>
+              </h2>
+              <p class="section-subtitle">
+                Clean project slots preserving your existing portfolio
+                categories. Replace each thumbnail and link with your live
+                projects inside <code>index.html</code>.
+              </p>
+            </div>
+
+            <div class="filter-bar glass-pill-bar" role="tablist" aria-label="Filter projects">
+              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-btn" data-filter="restaurant" role="tab" aria-selected="false">Restaurant</button>
+              <button type="button" class="filter-btn" data-filter="portfolio" role="tab" aria-selected="false">Portfolio</button>
+              <button type="button" class="filter-btn" data-filter="business" role="tab" aria-selected="false">Business</button>
+              <button type="button" class="filter-btn" data-filter="webtool" role="tab" aria-selected="false">Web Tools</button>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 01 -->
+            <article class="project-card glass-card glass-spotlight reveal" data-category="restaurant">
+              <div class="project-thumb thumb-restaurant">
+                <div class="thumb-chrome">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="thumb-slot">SLOT 01</span>
+                </div>
+                <div class="thumb-art">
+                  <div class="art-line art-kicker"></div>
+                  <div class="art-line art-lg"></div>
+                  <div class="art-line art-md"></div>
+                  <div class="art-cards">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <span class="thumb-label">Restaurant Preview</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Restaurant Websites</span>
+                  <span class="project-year">2026</span>
+                </div>
+                <h3>Restaurant Website</h3>
+                <p>
+                  Modern restaurant website concept space ready for your hero
+                  photography, menu highlights, and reservation flow.
+                </p>
+                <div class="project-tech">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                  <a href="#projects" class="btn btn-primary btn-sm" data-placeholder="Restaurant Website Live Demo">
+                    <span>Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href="#projects" class="btn btn-glass btn-sm" data-placeholder="Restaurant Website GitHub">
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 02 -->
+            <article class="project-card glass-card glass-spotlight reveal" data-category="portfolio">
+              <div class="project-thumb thumb-portfolio">
+                <div class="thumb-chrome">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="thumb-slot">SLOT 02</span>
+                </div>
+                <div class="thumb-art">
+                  <div class="art-line art-xl"></div>
+                  <div class="art-bento">
+                    <div class="art-b1"></div>
+                    <div class="art-b2"></div>
+                  </div>
+                </div>
+                <span class="thumb-label">Portfolio Preview</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Portfolio Websites</span>
+                  <span class="project-year">2026</span>
+                </div>
+                <h3>Portfolio Website</h3>
+                <p>
+                  Personal or creative portfolio slot showcasing layout rhythm,
+                  editorial typography, and responsive interactions.
+                </p>
+                <div class="project-tech">
+                  <span>Figma</span><span>HTML</span><span>CSS</span>
+                </div>
+                <div class="project-links">
+                  <a href="#projects" class="btn btn-primary btn-sm" data-placeholder="Portfolio Website Live Demo">
+                    <span>Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href="#projects" class="btn btn-glass btn-sm" data-placeholder="Portfolio Website GitHub">
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 03 -->
+            <article class="project-card glass-card glass-spotlight reveal" data-category="business">
+              <div class="project-thumb thumb-business">
+                <div class="thumb-chrome">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="thumb-slot">SLOT 03</span>
+                </div>
+                <div class="thumb-art art-center">
+                  <div class="art-line art-kicker"></div>
+                  <div class="art-line art-lg"></div>
+                  <div class="art-cards">
+                    <span></span><span class="is-glow"></span><span></span>
+                  </div>
+                </div>
+                <span class="thumb-label">Business Preview</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Business Websites</span>
+                  <span class="project-year">2026</span>
+                </div>
+                <h3>Business Website</h3>
+                <p>
+                  Clean business website slot focused on clarity, trust, service
+                  structure, and straightforward contact paths.
+                </p>
+                <div class="project-tech">
+                  <span>Figma</span><span>HTML</span><span>CSS</span>
+                </div>
+                <div class="project-links">
+                  <a href="#projects" class="btn btn-primary btn-sm" data-placeholder="Business Website Live Demo">
+                    <span>Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href="#projects" class="btn btn-glass btn-sm" data-placeholder="Business Website GitHub">
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 04 -->
+            <article class="project-card glass-card glass-spotlight reveal" data-category="webtool">
+              <div class="project-thumb thumb-webtool">
+                <div class="thumb-chrome">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="thumb-slot">SLOT 04</span>
+                </div>
+                <div class="thumb-art art-bars">
+                  <span style="height:36%"></span>
+                  <span style="height:64%"></span>
+                  <span style="height:48%"></span>
+                  <span class="is-glow" style="height:88%"></span>
+                  <span style="height:70%"></span>
+                  <span class="is-glow" style="height:94%"></span>
+                </div>
+                <span class="thumb-label">Web Tool Preview</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Web Tools</span>
+                  <span class="project-year">2026</span>
+                </div>
+                <h3>Custom Web Tool</h3>
+                <p>
+                  Interactive utility or custom web app slot designed to highlight
+                  clean UI controls, logic, and practical usability.
+                </p>
+                <div class="project-tech">
+                  <span>JavaScript</span><span>Python</span><span>CSS</span>
+                </div>
+                <div class="project-links">
+                  <a href="#projects" class="btn btn-primary btn-sm" data-placeholder="Custom Web Tool Live Demo">
+                    <span>Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a href="#projects" class="btn btn-glass btn-sm" data-placeholder="Custom Web Tool GitHub">
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONTACT SECTION ==================== -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="contact-panel glass-card glass-spotlight reveal">
+            <span class="section-kicker">04 &nbsp;/&nbsp; CONTACT</span>
+            <h2 class="contact-title">
+              Have a project <span class="gradient-text">in mind?</span>
+            </h2>
+            <p class="contact-desc">
+              Let&apos;s turn your next idea into something meaningful. I&apos;m
+              interested in creative website projects and exciting digital
+              experiences.
+            </p>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cf-name">Full Name *</label>
+                  <input
+                    type="text"
+                    id="cf-name"
+                    name="name"
+                    placeholder="Your name"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="cf-email">Email Address *</label>
+                  <input
+                    type="email"
+                    id="cf-email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cf-phone">Phone / WhatsApp</label>
+                  <input
+                    type="tel"
+                    id="cf-phone"
+                    name="phone"
+                    placeholder="+94 7X XXX XXXX"
+                    autocomplete="tel"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="cf-service">Project Type</label>
+                  <select id="cf-service" name="service">
+                    <option value="Website Design &amp; Development">Website Design &amp; Development</option>
+                    <option value="Restaurant Website">Restaurant Website</option>
+                    <option value="Portfolio Website">Portfolio Website</option>
+                    <option value="Business Website">Business Website</option>
+                    <option value="Custom Web Tool">Custom Web Tool</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="Photo Editing (Lightroom)">Photo Editing (Lightroom)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="cf-message">Message *</label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell me about your project, goals, or idea..."
+                  required
+                ></textarea>
+              </div>
+
+              <p class="form-error" id="form-error" role="alert"></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-send="both">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                  </svg>
+                  <span>Send Me</span>
+                </button>
+                <button type="button" class="btn btn-glass" id="send-email-only">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                  <span>Email Only</span>
+                </button>
+                <button type="button" class="btn btn-glass btn-whatsapp" id="send-wa-only">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+                  </svg>
+                  <span>WhatsApp Only</span>
+                </button>
+              </div>
+
+              <p class="form-note">
+                Clicking <strong>Send Me</strong> opens your pre-filled message for both WhatsApp (<code>+94 76 590 8189</code>) and Email (<code>yasathchannula@gmail.com</code>).
+              </p>
+
+              <div class="form-success" id="form-success" hidden>
+                <p class="form-success-title">Message ready! Complete sending below if a window was blocked:</p>
+                <div class="form-success-links">
+                  <a id="success-email-link" href="mailto:yasathchannula@gmail.com" class="btn btn-primary btn-sm">Open Email App</a>
+                  <a id="success-wa-link" href="https://wa.me/94765908189" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm btn-whatsapp">Open WhatsApp</a>
+                  <button type="button" id="copy-msg-btn" class="btn btn-glass btn-sm">Copy Message</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="contact-methods">
+              <div class="contact-email-box">
+                <div class="email-info">
+                  <span class="email-label">EMAIL</span>
+                  <a href="mailto:yasathchannula@gmail.com" class="email-value">yasathchannula@gmail.com</a>
+                </div>
+                <a href="mailto:yasathchannula@gmail.com" class="btn btn-primary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="3"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                  <span>Send an Email</span>
+                </a>
+              </div>
+
+              <div class="contact-email-box">
+                <div class="email-info">
+                  <span class="email-label">WHATSAPP / PHONE</span>
+                  <a href="https://wa.me/94765908189" target="_blank" rel="noopener noreferrer" class="email-value">+94 76 590 8189</a>
+                </div>
+                <a
+                  href="https://wa.me/94765908189"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-glass btn-whatsapp"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+                  </svg>
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="nav-brand">
+            <span class="nav-brand-dot" aria-hidden="true"></span>
+            <span>YASATH CHANNULA<span class="brand-accent">.</span></span>
+          </span>
+          <p>Designing digital experiences that make an impact.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button type="button" class="back-top-btn" id="back-to-top" aria-label="Back to top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Yasath Channula. All rights reserved.</span>
+        <span>yasathchannula.com</span>
+      </div>
+    </footer>
+
+    <!-- Subtle Glass Toast Notification (for placeholder links) -->
+    <div class="glass-toast" id="glass-toast" role="status" aria-live="polite"></div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
